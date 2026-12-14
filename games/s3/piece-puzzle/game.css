@@ -1,0 +1,35 @@
+.pp-wrap { display: flex; flex-direction: column; gap: 12px; }
+.pp-status .dp-pill.done { color: var(--good); }
+.pp-status .dp-pill.you { border-color: var(--accent); }
+.pp-board {
+  display: grid; gap: 0; width: 100%; margin: 0 auto; touch-action: manipulation; user-select: none;
+  -webkit-user-select: none; border: 2px solid var(--muted); border-radius: 6px; overflow: hidden;
+  background: var(--bg-2);
+}
+.pp-cell {
+  aspect-ratio: 1; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer;
+  padding: 0; margin: 0; min-width: 0; position: relative; font: inherit; color: inherit;
+}
+.pp-cell.filled { border-color: transparent; }
+.pp-cell.ghost { background: color-mix(in srgb, var(--good) 40%, var(--surface-2)); }
+.pp-cell.bad { background: color-mix(in srgb, var(--bad) 45%, var(--surface-2)); }
+.pp-cell.hint { outline: 3px dashed var(--gold); outline-offset: -4px; }
+.pp-cell.cursor::after {
+  content: ''; position: absolute; inset: 3px; border: 2px solid var(--text); border-radius: 4px; pointer-events: none;
+}
+.pp-board.locked { opacity: .6; }
+.pp-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pp-controls .dp-btn { min-width: 88px; }
+.pp-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pp-piece {
+  width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer; padding: 4px; touch-action: manipulation; position: relative; font: inherit; color: var(--muted);
+}
+.pp-piece.sel { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.pp-piece.placed { opacity: .3; }
+.pp-piece .pp-num { position: absolute; top: 2px; left: 5px; font-size: 10px; }
+.pp-mini { display: grid; gap: 1px; }
+.pp-mini span { width: 11px; height: 11px; border-radius: 2px; }
+.pp-setup .dp-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.pp-setup h3 { margin: 4px 0; font-size: 15px; }

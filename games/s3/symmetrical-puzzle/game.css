@@ -1,0 +1,39 @@
+.sp-wrap { display: flex; flex-direction: column; gap: 12px; }
+.sp-status .dp-pill.you { border-color: var(--accent); }
+.sp-board {
+  display: grid; gap: 0; width: 100%; max-width: min(100%, 432px); margin: 0 auto;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  border: 2px solid var(--muted); border-radius: 6px; overflow: hidden; background: var(--bg-2, var(--bg));
+  transition: box-shadow .2s ease, opacity .2s ease;
+}
+.sp-board.locked { opacity: .65; }
+.sp-board.solved { box-shadow: 0 0 0 3px var(--good); border-color: var(--good); }
+.sp-cell {
+  aspect-ratio: 1; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer;
+  padding: 0; margin: 0; min-width: 0; position: relative; font: inherit; color: inherit;
+}
+.sp-cell.filled { border-color: transparent; }
+.sp-cell.ghost { background: color-mix(in srgb, var(--good) 40%, var(--surface-2)); }
+.sp-cell.bad { background: color-mix(in srgb, var(--bad) 45%, var(--surface-2)); }
+.sp-cell.hint { outline: 3px dashed var(--gold); outline-offset: -4px; }
+.sp-cell.cursor::after {
+  content: ''; position: absolute; inset: 3px; border: 2px solid var(--text); border-radius: 4px; pointer-events: none;
+}
+.sp-check { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; color: var(--muted); }
+.sp-ck.ok { color: var(--good); font-weight: 600; }
+.sp-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sp-controls .dp-btn { padding: 10px 6px; min-width: 0; }
+@media (max-width: 420px) { .sp-controls { grid-template-columns: repeat(2, 1fr); } }
+.sp-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sp-piece {
+  width: 76px; height: 76px; display: flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer; padding: 4px; touch-action: manipulation; position: relative; font: inherit; color: var(--muted);
+}
+.sp-piece.sel { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.sp-piece.placed { opacity: .3; }
+.sp-piece .sp-num { position: absolute; top: 2px; left: 5px; font-size: 10px; }
+.sp-mini { display: grid; gap: 1px; }
+.sp-mini span { width: 10px; height: 10px; border-radius: 2px; }
+.sp-setup .dp-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.sp-setup h3 { margin: 4px 0; font-size: 15px; }

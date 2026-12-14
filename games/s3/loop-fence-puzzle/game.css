@@ -1,0 +1,24 @@
+.lf-wrap { gap: 10px; }
+.lf-rivals { gap: 6px; }
+.lf-setup h3 { margin: 4px 0 0; font-size: 15px; }
+.lf-setup p { margin: 0; }
+.lf-choice .dp-btn { flex: 1 1 auto; }
+.dp-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.lf-board-wrap { width: 100%; max-width: min(100%, 560px); margin: 0 auto; }
+.lf-board {
+  display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.lf-dot { fill: var(--text); }
+.lf-dot.bad { fill: var(--bad); }
+.lf-clue { fill: var(--text); font: 700 50px var(--font); pointer-events: none; }
+.lf-clue.full { fill: var(--muted); opacity: .55; }
+.lf-clue.over { fill: var(--bad); }
+.lf-line { stroke: var(--info); stroke-width: 12; stroke-linecap: round; }
+.lf-line.solved { stroke: var(--good); }
+.lf-x { stroke: var(--bad); stroke-width: 5; stroke-linecap: round; fill: none; opacity: .8; }
+.lf-cursor { fill: none; stroke: var(--gold); stroke-width: 5; stroke-dasharray: 12 8; }
+.lf-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.lf-controls .dp-btn { padding: 10px 6px; min-width: 0; font-size: 14px; }
+@media (max-width: 420px) { .lf-controls { grid-template-columns: repeat(2, 1fr); } }
+kbd { font-family: var(--mono); background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }

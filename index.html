@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d12">
+<title>Plan Games</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared/style.css">
+</head>
+<body>
+<header class="home-hero">
+  <h1>Plan <span>Games</span></h1>
+  <p class="dp-muted">Browser versions of every game from the three seasons of the strategy reality show, grouped by season and then by day. Each one plays on a phone or desktop against computer opponents, or solo for the puzzles.</p>
+</header>
+<div class="home-section" style="padding-bottom:0"><button class="dp-btn" id="joinBtn">Join a friend’s game with a code</button></div>
+<nav class="home-tabs" id="tabs" role="tablist"></nav>
+<div id="list"></div>
+<footer class="home-footer">
+  Unofficial fan project for learning the rules. No affiliation with the show or its producers. Rules are adapted from public episode summaries, and gaps are filled with house rules described in each game's Rules panel.
+</footer>
+<script src="shared/dp.js"></script>
+<script src="games/registry.js"></script>
+<script src="shared/net.js"></script>
+<script>
+(function () {
+  const { h } = DP;
+  const games = window.DP_GAMES;
+  const seasons = [...new Set(games.map(g => g.season))].sort();
+  const CAT_ORDER = ['Main Match', 'Prize Match', 'Prison Match', 'Exile Match', 'Final Match', 'Hidden Stage'];
+  const tabs = document.getElementById('tabs');
+  const list = document.getElementById('list');
+  let active = 1;
+  try { active = +localStorage.getItem('dp-home-season') || 1; } catch (e) {}
+  if (!seasons.includes(active)) active = seasons[0];
+
+  function card(g) {
+    const s = DP.stats.get(g.id);
+    return h('a', { class: 'game-card', href: g.path },
+      h('div', { class: 'gc-top' }, h('span', null, g.category), s.played ? h('span', null, s.wins + '/' + s.played + ' won') : null),
+      h('div', { class: 'gc-title' }, g.title),
+      g.blurb ? h('div', { class: 'gc-blurb' }, g.blurb) : null,
+      g.mode ? h('div', { class: 'gc-mode' }, g.mode) : null);
+  }
+
+  function render() {
+    DP.clear(tabs); DP.clear(list);
+    seasons.forEach(s => tabs.appendChild(h('button', {
+      class: 'dp-btn small', role: 'tab', 'aria-selected': String(s === active),
+      onclick: () => { active = s; try { localStorage.setItem('dp-home-season', s); } catch (e) {} render(); }
+    }, 'Season ' + s)));
+    const full = DP.SEASONS[active] || '';
+    if (full.includes('·')) list.appendChild(h('p', { class: 'home-section dp-muted' }, full.split('·')[1].trim()));
+    const sg = games.filter(g => g.season === active);
+    // Group by day (matches played on a day), then the unnumbered finale/hidden games.
+    const days = [...new Set(sg.filter(g => g.day).map(g => g.day))].sort((a, b) => a - b);
+    const byCat = (a, b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category);
+    days.forEach(d => {
+      list.appendChild(h('section', { class: 'home-section' },
+        h('h2', null, 'Day ' + d),
+        h('div', { class: 'home-grid' }, sg.filter(g => g.day === d).sort(byCat).map(card))));
+    });
+    const extra = sg.filter(g => !g.day);
+    const cats = CAT_ORDER.filter(c => extra.some(g => g.category === c));
+    cats.forEach(c => list.appendChild(h('section', { class: 'home-section' },
+      h('h2', null, c === 'Final Match' ? 'Finals' : c === 'Hidden Stage' ? 'Hidden Stages' : c),
+      h('div', { class: 'home-grid' }, extra.filter(g => g.category === c).map(card)))));
+  }
+  render();
+  document.getElementById('joinBtn').onclick = () => DPNet.joinFromHome();
+})();
+</script>
+</body>
+</html>

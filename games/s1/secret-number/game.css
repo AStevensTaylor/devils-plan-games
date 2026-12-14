@@ -1,0 +1,25 @@
+.sn-players { display: flex; flex-direction: column; gap: 8px; }
+.sn-row {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.sn-row.you { border-color: var(--accent); }
+.sn-row.declined { opacity: .55; }
+.sn-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.sn-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sn-who strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sn-range { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.sn-range.exact { color: var(--good); font-weight: 700; }
+.sn-badge { font-size: 12px; color: var(--gold); font-weight: 700; }
+.sn-row .dp-btn { min-width: 76px; min-height: 44px; }
+.sn-facts { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.sn-facts .sn-fact { font-family: var(--mono); }
+.sn-section-title { margin: 0 0 6px; font-size: 15px; }
+.sn-guess { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.sn-guess input { width: 84px; flex: none; text-align: center; }
+.sn-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sn-table th, .sn-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: center; }
+.sn-table th:first-child, .sn-table td:first-child { text-align: left; }
+.sn-ok { color: var(--good); font-weight: 700; }
+.sn-no { color: var(--bad); }
+.sn-tickets { display: inline-flex; gap: 6px; flex-wrap: wrap; }

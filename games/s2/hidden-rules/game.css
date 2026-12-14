@@ -1,0 +1,68 @@
+.hr-layout { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) {
+  .hr-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+}
+.hr-boardwrap { margin: 0 -10px; }
+@media (min-width: 480px) { .hr-boardwrap { margin: 0; } }
+
+.hr-board {
+  display: grid; gap: 1px; width: 100%; max-width: 540px; margin: 0 auto; aspect-ratio: 1;
+  grid-template-columns: minmax(0, .7fr) repeat(7, minmax(0, 1fr)) minmax(0, .7fr);
+  grid-template-rows: minmax(0, .7fr) repeat(7, minmax(0, 1fr)) minmax(0, .7fr);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.hr-void { background: transparent; }
+.hr-cell {
+  position: relative; min-width: 0; min-height: 0; padding: 0; margin: 0; font: inherit;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(0, 0, 0, .25); border-radius: 4px; background: var(--surface-2); color: var(--text);
+  appearance: none;
+}
+button.hr-cell { cursor: pointer; }
+.hr-gray { background: var(--bg-2); border-color: var(--border); }
+.hr-center { background: #0b0b0e; color: var(--gold); border: 2px solid var(--gold); }
+.hr-star { font-size: 20px; line-height: 1; }
+.hr-num { position: absolute; top: 1px; left: 3px; font-size: 10px; font-weight: 700; line-height: 1; opacity: .85; }
+.hr-start { border: 2px dashed var(--info); }
+.hr-cursor { outline: 3px solid var(--gold); outline-offset: -3px; background: color-mix(in srgb, var(--gold) 25%, var(--bg-2)); }
+.hr-target { box-shadow: inset 0 0 0 3px var(--text); }
+.hr-target-d { box-shadow: none; }
+.hr-preview {
+  position: absolute; right: 2px; bottom: 2px; width: 11px; height: 11px; border-radius: 3px;
+  border: 1.5px solid #1b1822; box-shadow: 0 0 0 1px #fff;
+}
+.hr-cube {
+  width: 72%; height: 72%; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; line-height: 1; border: 2px solid #1b1822;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .45), inset 0 -3px 0 rgba(0, 0, 0, .18);
+  overflow: hidden; z-index: 1;
+}
+.hr-cube.me { border-color: var(--gold); outline: 2px solid #1b1822; }
+.hr-cube.frozen { filter: saturate(.3) brightness(1.15); border-style: dashed; }
+.hr-gray .hr-cube { width: 80%; height: 80%; }
+
+.hr-panel { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.hr-prompt { flex: 1; min-width: 0; gap: 8px; }
+.hr-netwrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hr-net { display: grid; grid-template-columns: repeat(3, 18px); grid-template-rows: repeat(3, 18px); gap: 2px; }
+.hr-face { border: 1px solid rgba(0, 0, 0, .4); border-radius: 3px; }
+.hr-face.n { grid-area: 1 / 2; }
+.hr-face.w { grid-area: 2 / 1; }
+.hr-face.top { grid-area: 2 / 2; border: 2px solid var(--text); }
+.hr-face.e { grid-area: 2 / 3; }
+.hr-face.s { grid-area: 3 / 2; }
+
+.hr-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+.hr-prow { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; min-width: 0; }
+.hr-prow.cur { border-color: var(--accent); }
+.hr-prow.me .hr-pname { font-weight: 800; }
+.hr-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hr-mini { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .4); flex: 0 0 auto; }
+
+.hr-rules { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.hr-rule { line-height: 1.35; }
+.hr-cluecard summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+.hr-clues { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.hr-clues div { border-bottom: 1px dashed var(--border); padding-bottom: 2px; }
+.hr-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+.hr-table th, .hr-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); }

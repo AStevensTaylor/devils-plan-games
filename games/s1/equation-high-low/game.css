@@ -1,0 +1,76 @@
+/* Equation High-Low */
+.eq-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 8px; }
+.eq-seat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  transition: border-color .15s ease, opacity .15s ease;
+}
+.eq-seat.me { border-color: var(--info); }
+.eq-seat.acting { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 40%, transparent); }
+.eq-seat.winner { border-color: var(--good); box-shadow: 0 0 0 2px color-mix(in srgb, var(--good) 40%, transparent); }
+.eq-seat.folded { opacity: .55; }
+.eq-seat.out { opacity: .35; }
+.eq-seat-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.eq-seat-head strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eq-chips { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.eq-badge {
+  font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+}
+.eq-badge.bad { color: var(--bad); }
+.eq-badge.high { color: var(--accent-2); }
+.eq-badge.low { color: var(--info); }
+.eq-cards { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.eq-ops { display: inline-flex; flex-wrap: wrap; gap: 3px; margin-left: 4px; }
+.eq-reveal { font-size: 13px; overflow-wrap: anywhere; }
+
+/* number cards — fixed metal colours that read on both themes */
+.eq-num {
+  width: 44px; height: 58px; border-radius: 7px; display: inline-flex; flex-direction: column;
+  align-items: center; justify-content: center; font-weight: 800; font-size: 22px; line-height: 1;
+  color: #1b1822; border: 2px solid rgba(0, 0, 0, .25); box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  user-select: none;
+}
+.eq-num small { font-size: 10px; font-weight: 700; margin-top: 3px; opacity: .75; }
+.eq-num.mini { width: 30px; height: 40px; font-size: 16px; border-width: 1px; border-radius: 5px; }
+.eq-num.mini small { font-size: 8px; margin-top: 1px; }
+.eq-num.gold { background: linear-gradient(160deg, #ffe08a, #d9a531); }
+.eq-num.silver { background: linear-gradient(160deg, #f4f6f8, #b5bcc6); }
+.eq-num.bronze { background: linear-gradient(160deg, #e9b48a, #b06a36); }
+.eq-num.dirt { background: linear-gradient(160deg, #a58e74, #6d5a45); color: #fbf6ee; }
+.eq-num.back { background: repeating-linear-gradient(45deg, var(--accent) 0 5px, #8e1620 5px 10px); color: #fff; border-color: #5b0e15; }
+.eq-num.mine { outline: 2px dashed var(--info); outline-offset: 1px; }
+
+.eq-op {
+  min-width: 22px; height: 22px; padding: 0 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+}
+.eq-op.special { color: var(--gold); border-color: var(--gold); }
+.eq-op.big { min-width: 40px; height: 44px; font-size: 22px; border-radius: 7px; }
+
+.eq-sw { padding: 0 6px; border-radius: 4px; color: #1b1822; font-weight: 700; }
+.eq-sw.gold { background: #e8c25a; }
+.eq-sw.silver { background: #d3d8de; }
+.eq-sw.bronze { background: #d0905c; }
+.eq-sw.dirt { background: #8a7660; color: #fbf6ee; }
+
+/* actions & builder */
+.eq-actions { display: flex; flex-direction: column; gap: 10px; min-height: 64px; padding: 12px; }
+.eq-btnrow > .dp-btn { flex: 1 1 auto; }
+.eq-wait { padding: 10px 0; text-align: center; }
+.eq-line {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 66px; padding: 6px;
+  background: var(--bg-2); border: 1px dashed var(--border); border-radius: var(--radius-sm);
+}
+.eq-tray { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.eq-piece {
+  appearance: none; background: transparent; border: 0; padding: 2px; margin: 0; cursor: pointer;
+  min-width: 40px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; touch-action: manipulation; color: inherit; font: inherit;
+}
+.eq-piece:focus-visible { outline: 2px solid var(--info); }
+.eq-piece:disabled { opacity: .2; cursor: default; }
+.eq-line .eq-piece .eq-num { width: 36px; height: 50px; font-size: 19px; }
+.eq-line .eq-piece .eq-op.big { min-width: 30px; height: 40px; font-size: 19px; }
+.eq-line .eq-piece { min-width: 40px; }
+.eq-value { font-size: 18px; font-weight: 700; text-align: center; }

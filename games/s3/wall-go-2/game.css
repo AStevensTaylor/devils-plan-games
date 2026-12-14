@@ -1,0 +1,33 @@
+.w2-wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.w2-wrap h2 { margin: 0 0 4px; }
+.w2-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.w2-opts .dp-btn { flex: 1 1 140px; min-width: 0; min-height: 44px; }
+.w2-opts .dp-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.w2-status { justify-content: flex-start; gap: 6px; padding: 8px; }
+.w2-pill { border-width: 2px; max-width: 100%; }
+.w2-pill.active { box-shadow: 0 0 0 2px var(--text) inset; }
+.w2-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; vertical-align: middle; }
+.w2-board { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.w2-bg { fill: var(--surface); stroke: var(--border); stroke-width: 4; }
+.w2-cell { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+.w2-g:focus { outline: none; }
+.w2-g:focus-visible .w2-cell { stroke: var(--info); stroke-width: 5; }
+.w2-g.click { cursor: pointer; }
+.w2-g.dest .w2-cell { stroke: var(--gold); stroke-width: 5; }
+.w2-g.sel .w2-cell { stroke: var(--text); stroke-width: 6; }
+.w2-g.across .w2-cell { stroke: var(--gold); stroke-width: 3; stroke-dasharray: 8 6; }
+.w2-g.last .w2-cell { stroke: var(--muted); stroke-width: 4; }
+.w2-destdot { fill: var(--gold); opacity: .85; pointer-events: none; }
+.w2-piece { stroke: var(--bg); stroke-width: 5; pointer-events: none; }
+.w2-ghost { opacity: .35; }
+.w2-me { fill: #fff; font-size: 30px; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.w2-wall { stroke-width: 11; stroke-linecap: round; pointer-events: none; }
+.w2-wall.fresh { stroke-width: 16; }
+.w2-hint { stroke: var(--gold); stroke-width: 9; stroke-dasharray: 10 8; stroke-linecap: round; opacity: .9; cursor: pointer; }
+.w2-lab { fill: var(--muted); font-size: 22px; font-family: var(--font); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.w2-prompt { text-align: center; font-weight: 600; min-height: 1.4em; }
+.w2-actions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.w2-actions .dp-btn { min-width: 0; min-height: 44px; padding-left: 4px; padding-right: 4px; }
+.w2-actions.hidden { visibility: hidden; }
+.w2-table { width: 100%; border-collapse: collapse; }
+.w2-table td { padding: 4px 2px; }

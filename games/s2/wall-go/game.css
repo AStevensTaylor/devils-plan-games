@@ -1,0 +1,32 @@
+.wg-wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.wg-setup h2 { margin: 0 0 4px; }
+.wg-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.wg-opts .dp-btn { flex: 1 1 140px; min-width: 0; min-height: 44px; }
+.wg-opts .dp-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.wg-status .dp-pill { display: inline-flex; align-items: center; gap: 6px; border-width: 2px; }
+.wg-status .dp-pill.active { box-shadow: 0 0 0 2px var(--text) inset; font-weight: 700; }
+.wg-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+.wg-board { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.wg-bg { fill: var(--surface); stroke: var(--border); stroke-width: 4; }
+.wg-cell { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+.wg-g:focus { outline: none; }
+.wg-g:focus-visible .wg-cell { stroke: var(--info); stroke-width: 5; }
+.wg-g.click { cursor: pointer; }
+.wg-g.dest .wg-cell { stroke: var(--gold); stroke-width: 5; }
+.wg-g.sel .wg-cell { stroke: var(--text); stroke-width: 6; }
+.wg-g.across .wg-cell { stroke: var(--gold); stroke-width: 3; stroke-dasharray: 8 6; }
+.wg-g.last .wg-cell { stroke: var(--muted); stroke-width: 4; }
+.wg-destdot { fill: var(--gold); opacity: .8; pointer-events: none; }
+.wg-piece { stroke: var(--bg); stroke-width: 5; pointer-events: none; }
+.wg-ghost { opacity: .35; }
+.wg-wall { stroke-width: 11; stroke-linecap: round; pointer-events: none; }
+.wg-wall.fresh { stroke-width: 15; }
+.wg-hint { stroke: var(--gold); stroke-width: 9; stroke-dasharray: 10 8; stroke-linecap: round; opacity: .9; cursor: pointer; }
+.wg-hit { fill: transparent; stroke: transparent; cursor: pointer; }
+.wg-lab { fill: var(--muted); font-size: 22px; font-family: var(--font); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.wg-prompt { text-align: center; font-weight: 600; min-height: 1.4em; }
+.wg-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.wg-actions .dp-btn { min-width: 0; min-height: 44px; padding-left: 4px; padding-right: 4px; }
+.wg-actions .wg-cancel { grid-column: span 1; }
+.wg-actions.hidden { visibility: hidden; }
+.wg-log { max-height: 180px; }

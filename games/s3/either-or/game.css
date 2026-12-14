@@ -1,0 +1,75 @@
+/* Either Or — game-specific styles (uses shared theme variables) */
+.eo-stage { min-width: 0; }
+.eo-card { min-width: 0; overflow-wrap: anywhere; }
+.eo-h { margin: 0; font-size: 18px; }
+.eo-intro { margin: 0; }
+.eo-end { justify-content: flex-end; }
+.eo-sbtn { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+
+.eo-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.eo-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; min-height: 64px; }
+.eo-desc { color: var(--muted); font-weight: 400; }
+
+.eo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.eo-table th, .eo-table td { padding: 5px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.eo-table th { color: var(--muted); font-weight: 600; }
+.eo-table tr.eo-me td { color: var(--gold); font-weight: 700; }
+
+/* cubes */
+.eo-cubewrap { display: flex; justify-content: center; }
+.eo-cubes { width: 100%; max-width: 300px; height: auto; max-height: 42vh; }
+.eo-floor { fill: var(--surface-2); stroke: var(--border); stroke-width: 1; }
+.eo-ctop { fill: #f3d488; stroke: #3a2a12; stroke-width: .8; stroke-linejoin: round; }
+.eo-cleft { fill: #d79b3e; stroke: #3a2a12; stroke-width: .8; stroke-linejoin: round; }
+.eo-cright { fill: #a8692a; stroke: #3a2a12; stroke-width: .8; stroke-linejoin: round; }
+.eo-entry { max-width: 300px; width: 100%; margin: 0 auto; gap: 8px; }
+.eo-num { font: 700 28px var(--mono); text-align: center; padding: 6px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.eo-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.eo-pad .dp-btn { min-height: 44px; padding: 6px; }
+
+/* rectangles */
+.eo-target { font-size: 18px; }
+.eo-target strong { color: var(--gold); font-size: 22px; }
+.eo-rgrid { max-width: 320px; }
+.eo-rcell { position: relative; padding: 0; font-size: 22px; min-height: 44px; color: var(--text); font-family: inherit; }
+.eo-rcell.eo-in { background: color-mix(in srgb, var(--info) 35%, var(--surface-2)); border-color: var(--info); }
+.eo-badge { position: absolute; top: 2px; right: 4px; font-size: 10px; color: var(--muted); }
+.eo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.eo-chip { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.eo-chip.on { border-color: var(--info); }
+.eo-chipbtn, .eo-chipx { appearance: none; border: 0; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; min-height: 40px; padding: 0 10px; cursor: pointer; }
+.eo-chip.on .eo-chipbtn { background: color-mix(in srgb, var(--info) 35%, var(--surface-2)); }
+.eo-chipx { border-left: 1px solid var(--border); padding: 0 12px; }
+.eo-rects-solution { word-spacing: 2px; }
+
+/* grass */
+.eo-gboard { max-width: min(100%, 420px); gap: 3px; }
+.eo-gcell { position: relative; font-size: 12px; padding: 0; min-width: 0; color: var(--text); font-family: inherit; }
+.eo-gcell.eo-mine { outline: 2px solid var(--text); outline-offset: -2px; }
+.eo-gcell.eo-ghost-ok { box-shadow: inset 0 0 0 3px var(--good); background: color-mix(in srgb, var(--good) 30%, var(--surface-2)); }
+.eo-gcell.eo-ghost-bad { box-shadow: inset 0 0 0 3px var(--bad); }
+.eo-mh { position: absolute; bottom: 1px; right: 2px; font-size: 10px; font-weight: 800; padding: 0 2px; border-radius: 4px; background: var(--bg-2); }
+.eo-mh.plus { color: var(--good); }
+.eo-mh.minus { color: var(--bad); }
+.eo-tilerow { align-items: center; gap: 14px; }
+.eo-tile { display: grid; gap: 3px; }
+.eo-tc { width: 32px; height: 32px; border-radius: 5px; background: var(--good); border: 1px solid var(--border); padding: 0; }
+button.eo-tc { cursor: pointer; width: 40px; height: 40px; }
+.eo-tc.empty { background: transparent; border-color: transparent; }
+.eo-tc.cut { background: transparent; border: 2px dashed var(--bad); }
+.eo-warn { color: var(--bad); font-weight: 600; margin-top: 4px; }
+
+/* poker */
+.eo-pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 320px; width: 100%; margin: 0 auto; }
+.dp-cardface.eo-pc { width: auto; height: auto; min-height: 56px; aspect-ratio: 5 / 7; font-size: 18px; position: relative; padding: 0; }
+.eo-comm .dp-cardface.eo-pc, .eo-hands .dp-cardface.eo-pc { width: 52px; min-height: 0; }
+.dp-cardface.eo-pc small { position: absolute; top: 2px; left: 5px; font-size: 11px; color: #555; }
+button.eo-pback { cursor: pointer; font: inherit; }
+.eo-pback span { color: #fff; font-size: 20px; font-weight: 800; text-shadow: 0 1px 2px #000; }
+.eo-pback.on { outline: 3px solid var(--gold); outline-offset: 2px; }
+.eo-hands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.eo-ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 14px; }
+.eo-ladder li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-2); }
+.eo-ladder li.danger { border-color: var(--bad); }
+.eo-ladder li.eo-me { color: var(--gold); font-weight: 700; }
+.eo-ladder li.hl { background: var(--surface-2); }

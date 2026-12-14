@@ -1,0 +1,35 @@
+.dp-main { padding: 12px 8px; }
+.kt-board { display: grid; gap: 2px; width: 100%; max-width: min(100%, 520px); margin: 0 auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.kt-cell {
+  position: relative; aspect-ratio: 1 / 1; min-width: 0; min-height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 5px; padding: 0;
+  font: inherit; font-size: clamp(11px, 3.2vw, 15px); font-weight: 700; color: var(--text);
+  background: var(--surface); cursor: default;
+}
+.kt-cell.dark { background: var(--surface-2); }
+.kt-cell.visited { background: color-mix(in srgb, var(--info) 22%, var(--surface)); color: var(--text); }
+.kt-cell.visited.dark { background: color-mix(in srgb, var(--info) 30%, var(--surface-2)); }
+.kt-cell.startsq { box-shadow: inset 0 0 0 2px var(--good); }
+.kt-cell.cur { background: var(--accent); color: var(--accent-text); font-size: clamp(18px, 6vw, 30px); border-color: var(--accent); }
+.kt-cell.legal { cursor: pointer; border-color: var(--gold); }
+.kt-cell.legal::after {
+  content: attr(data-k); display: flex; align-items: center; justify-content: center;
+  width: 56%; height: 56%; border-radius: 50%; font-size: 11px; color: var(--bg);
+  background: color-mix(in srgb, var(--gold) 80%, transparent);
+}
+.kt-cell.hint { outline: 3px solid var(--good); outline-offset: -3px; animation: kt-pulse .8s ease 3; }
+.kt-cell.dead { background: color-mix(in srgb, var(--bad) 35%, var(--surface)); }
+.kt-cell:focus-visible { outline: 3px solid var(--info); outline-offset: -3px; }
+@keyframes kt-pulse { 50% { transform: scale(.9); } }
+.kt-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.kt-intro .dp-btn { width: 100%; }
+.kt-stages { display: flex; gap: 6px; flex-wrap: wrap; }
+.kt-pill-time.low { color: var(--bad); border-color: var(--bad); }
+.kt-help { text-align: center; }
+.kt-standings { padding: 8px 10px; gap: 2px; display: flex; flex-direction: column; font-size: 13px; }
+.kt-standing { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.kt-standing.me { font-weight: 700; color: var(--accent); }
+.kt-standing-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.kt-standing .dp-muted { white-space: nowrap; }
+.kt-rank { margin: 0; padding-left: 20px; text-align: left; }

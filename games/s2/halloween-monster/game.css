@@ -1,0 +1,36 @@
+.hm-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.hm-group { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+.hm-players { display: flex; flex-wrap: wrap; gap: 6px; }
+.hm-player { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; border: 2px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 600; }
+.hm-player.cur { background: var(--surface-2); box-shadow: 0 0 0 2px var(--gold); }
+.hm-player.done { opacity: .55; }
+.hm-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.hm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 600px) { .hm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+.hm-mon {
+  appearance: none; font: inherit; color: var(--text); text-align: center; cursor: pointer;
+  min-height: 112px; padding: 5px 4px 6px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 2px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; touch-action: manipulation;
+}
+.hm-mon:not(:disabled):hover { border-color: var(--muted); }
+.hm-mon:disabled { cursor: default; }
+.hm-mon.off { opacity: .55; }
+.hm-mon.picked { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; background: var(--surface-2); }
+.hm-mon.frozen { border-color: var(--info); background: color-mix(in srgb, var(--info) 14%, var(--surface)); }
+.hm-mon.dead { opacity: .45; background: var(--bg-2); }
+.hm-mon.secret-dead { border-style: dashed; }
+.hm-top { display: flex; justify-content: space-between; width: 100%; font-size: 11px; font-weight: 700; color: var(--muted); gap: 2px; }
+.hm-top span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-emo { font-size: 28px; line-height: 1.1; }
+.hm-name { font-size: 12px; font-weight: 700; }
+.hm-sub { font-size: 11px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.hm-warn { color: var(--bad); font-weight: 700; }
+.hm-panel { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+.hm-weapons { display: flex; flex-wrap: wrap; gap: 6px; }
+.hm-wbtn { padding: 8px 10px; font-size: 14px; }
+.hm-prompt { color: var(--muted); min-height: 1.4em; }
+.hm-table-wrap { overflow-x: auto; }
+.hm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.hm-table th, .hm-table td { padding: 4px 5px; border-bottom: 1px solid var(--border); text-align: left; }
+.hm-table tr.hm-me td { color: var(--gold); font-weight: 700; }

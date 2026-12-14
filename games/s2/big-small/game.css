@@ -1,0 +1,32 @@
+.bs-wrap { display: flex; flex-direction: column; gap: 12px; }
+.bs-table { background: color-mix(in srgb, var(--good) 20%, var(--surface)); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.bs-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; }
+.bs-slot .dp-cardface { width: 64px; height: 92px; font-size: 32px; }
+.bs-vs { font-weight: 800; color: var(--muted); font-size: 14px; }
+.bs-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.bs-betline { grid-column: 1 / -1; text-align: center; font-weight: 700; min-height: 1.4em; }
+.bs-betline .big { color: var(--good); }
+.bs-betline .small { color: var(--info); }
+.bs-trackers { display: grid; grid-template-columns: 1fr; gap: 6px; }
+@media (min-width: 640px) { .bs-trackers { grid-template-columns: 1fr 1fr; } }
+.bs-tracker { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; min-width: 0; }
+.bs-tracker .bs-label { display: block; margin-bottom: 4px; }
+.bs-nums { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.bs-num { text-align: center; font-size: 13px; font-weight: 700; padding: 4px 0; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); }
+.bs-num.out { opacity: .3; text-decoration: line-through; }
+.bs-num.hi { border-color: var(--good); }
+.bs-num.lo { border-color: var(--info); }
+.bs-num.eq { border-color: var(--gold); }
+.bs-odds { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.bs-controls { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.bs-prompt { font-weight: 600; text-align: center; }
+.bs-stepper { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.bs-stepper .dp-btn { min-width: 48px; font-size: 20px; }
+.bs-amt { font-size: 26px; font-weight: 800; min-width: 3ch; text-align: center; }
+.bs-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bs-actions .dp-btn { width: 100%; }
+.bs-btn-big { background: color-mix(in srgb, var(--good) 30%, var(--surface-2)); }
+.bs-btn-small { background: color-mix(in srgb, var(--info) 30%, var(--surface-2)); }
+.bs-modes { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 24px auto; text-align: center; }
+.bs-flip { animation: dp-pop .3s ease; }
+.bs-pill-turn { border-color: var(--gold); color: var(--gold); }

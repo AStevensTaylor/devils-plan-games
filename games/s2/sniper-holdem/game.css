@@ -1,0 +1,29 @@
+.sh-wrap { display: flex; flex-direction: column; gap: 12px; }
+.sh-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.sh-seat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sh-seat.turn { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.sh-seat.folded, .sh-seat.escaped { opacity: .55; }
+.sh-seat.win { border-color: var(--good); box-shadow: 0 0 0 2px var(--good) inset; }
+.sh-seat .sh-name { font-weight: 700; display: flex; justify-content: space-between; gap: 6px; }
+.sh-seat .sh-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-cards { display: flex; gap: 4px; flex-wrap: wrap; }
+.sh-cards .dp-cardface { width: 30px; height: 42px; font-size: 15px; border-radius: 5px; }
+.sh-table { background: color-mix(in srgb, var(--good) 22%, var(--surface)); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sh-table .sh-cards .dp-cardface, .sh-me .sh-cards .dp-cardface { width: 48px; height: 68px; font-size: 22px; }
+.sh-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.sh-me { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.sh-me.turn { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.sh-snipes { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-snipe { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--bad); color: var(--bad); font-weight: 600; }
+.sh-actions { display: flex; flex-direction: column; gap: 8px; }
+.sh-actions .dp-row .dp-btn { flex: 1 1 auto; min-width: 64px; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.sh-nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.sh-grid .dp-btn, .sh-nums .dp-btn { min-height: 42px; padding: 6px; font-size: 14px; }
+.dp-btn.sel { outline: 3px solid var(--gold); outline-offset: -3px; }
+.sh-warn { color: var(--bad); font-size: 13px; font-weight: 600; }
+.sh-tag { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+.sh-tag.bad { color: var(--bad); border-color: var(--bad); }
+.sh-tag.good { color: var(--good); border-color: var(--good); }
+.sh-wrap .dp-log { max-height: 180px; overflow-y: auto; font-size: 13px; }
+.sh-actions .dp-btn.small { min-height: 42px; min-width: 42px; }

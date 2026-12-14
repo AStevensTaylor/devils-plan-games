@@ -1,0 +1,29 @@
+.nmm-wrap { display: flex; flex-direction: column; gap: 12px; }
+.nmm-board { width: 100%; max-width: min(100%, 520px); margin: 0 auto; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.nmm-board .ln { stroke: var(--muted); stroke-width: 0.06; fill: none; stroke-linecap: round; }
+.nmm-board .bg { fill: var(--surface); stroke: var(--border); stroke-width: 0.04; }
+.nmm-board .dot { fill: var(--muted); }
+.nmm-board .pt { cursor: pointer; outline: none; }
+.nmm-board .hit { fill: transparent; }
+.nmm-board .pt:focus-visible .ring { stroke: var(--info); stroke-width: 0.07; fill: none; }
+.nmm-board .tgt { fill: var(--gold); opacity: .55; }
+.nmm-board .pc { stroke-width: 0.05; }
+.nmm-board .pc.p1 { fill: var(--p1); stroke: color-mix(in srgb, var(--p1) 60%, #000); }
+.nmm-board .pc.p2 { fill: var(--p2); stroke: color-mix(in srgb, var(--p2) 60%, #000); }
+.nmm-board .pc.sel { stroke: var(--gold); stroke-width: 0.1; }
+.nmm-board .pc.mill { stroke: var(--text); stroke-width: 0.07; }
+.nmm-board .rm { fill: none; stroke: var(--bad); stroke-width: 0.08; stroke-dasharray: 0.12 0.08; }
+.nmm-board .last { fill: none; stroke: var(--gold); stroke-width: 0.05; opacity: .9; }
+.nmm-board .lbl { fill: var(--muted); font-size: 0.26px; font-family: var(--mono); text-anchor: middle; dominant-baseline: middle; }
+.nmm-hands { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nmm-hand { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-2); border: 1px solid var(--border); min-width: 0; }
+.nmm-hand.on { border-color: var(--gold); }
+.nmm-hand .nm { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nmm-hand .stones { display: flex; flex-wrap: wrap; gap: 3px; min-height: 12px; }
+.nmm-hand .st { width: 11px; height: 11px; border-radius: 50%; }
+.nmm-hand .st.p1 { background: var(--p1); }
+.nmm-hand .st.p2 { background: var(--p2); }
+.nmm-hand .st.lost { background: transparent; border: 1px dashed var(--muted); }
+.nmm-hint { text-align: center; font-weight: 600; min-height: 1.45em; }
+.nmm-setup .dp-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.nmm-setup h3 { font-size: 14px; margin: 8px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }

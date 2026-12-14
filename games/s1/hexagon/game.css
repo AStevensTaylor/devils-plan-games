@@ -1,0 +1,38 @@
+.hx-setup { max-width: 480px; margin: 0 auto; }
+.hx-setup h2 { margin: 0; }
+.hx-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.hx-opts .dp-btn { flex: 1 1 0; min-width: 0; }
+.hx-game { max-width: 520px; margin: 0 auto; }
+.hx-target { display: flex; align-items: baseline; justify-content: center; gap: 10px; min-height: 44px; }
+.hx-target strong { font-size: 40px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.hx-prompt { text-align: center; font-weight: 600; min-height: 1.4em; }
+.hx-prompt.hx-p0 { color: var(--p1); }
+.hx-prompt.hx-p1 { color: var(--p2); }
+.dp-pill.hx-p0 { border-color: var(--p1); }
+.dp-pill.hx-p1 { border-color: var(--p2); }
+.dp-pill.hx-p0.hx-active { background: var(--p1); color: #fff; }
+.dp-pill.hx-p1.hx-active { background: var(--p2); color: #fff; }
+.hx-board { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.hx-cell polygon { fill: var(--surface-2); stroke: var(--border); stroke-width: 2; transition: fill .15s ease; }
+.hx-cell.clickable { cursor: pointer; }
+.hx-cell.clickable:hover polygon { fill: var(--border); }
+.hx-cell:focus { outline: none; }
+.hx-cell:focus-visible polygon { stroke: var(--info); stroke-width: 3; }
+.hx-cell.shown polygon { fill: var(--surface); stroke: var(--gold); }
+.hx-cell.sel polygon { fill: var(--accent); stroke: var(--accent-2); }
+.hx-cell.sel text { fill: var(--accent-text); }
+.hx-cell.wrong polygon { fill: var(--bad); }
+.hx-cell text { fill: var(--text); text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: var(--font); }
+.hx-lab { font-size: 17px; font-weight: 700; fill: var(--muted); }
+.hx-cell .hx-lab { fill: var(--muted); }
+.hx-cell.sel .hx-lab { fill: var(--accent-text); }
+.hx-lab.small { font-size: 10px; }
+.hx-num { font-size: 22px; font-weight: 800; }
+.hx-line { stroke-width: 7; stroke-linecap: round; opacity: .55; pointer-events: none; }
+.hx-line.own0 { stroke: var(--p1); }
+.hx-line.own1 { stroke: var(--p2); }
+.hx-line.burned { stroke: var(--muted); opacity: .4; }
+.hx-line.miss { stroke: var(--bad); stroke-dasharray: 4 8; opacity: .7; stroke-width: 4; }
+.hx-hint { text-align: center; min-height: 1.3em; }
+.hx-actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
+.hx-actions .dp-btn { min-width: 0; padding-left: 8px; padding-right: 8px; }

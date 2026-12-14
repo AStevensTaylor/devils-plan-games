@@ -1,0 +1,51 @@
+/* Piggy Bank */
+.pb-players { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pb-player {
+  min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 5px 6px; font-size: 13px; text-align: center;
+}
+.pb-player.me { border-color: var(--info); }
+.pb-player.turn { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pb-pname { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-score { font-family: var(--mono); font-weight: 800; font-size: 17px; }
+.pb-score.pos { color: var(--good); }
+.pb-score.neg { color: var(--bad); }
+.pb-hold { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pb-banks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.pb-bank {
+  min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 4px 2px; text-align: center; font-size: 12px; line-height: 1.2;
+}
+.pb-bank.active { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pb-bank.mine { border-color: var(--info); }
+.pb-pig { font-size: 26px; line-height: 1.1; display: block; }
+.pb-bank.shake .pb-pig { animation: pb-shake .5s ease; }
+@keyframes pb-shake { 0%,100% { transform: none; } 25% { transform: rotate(-12deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); } }
+.pb-blabel { font-weight: 800; }
+.pb-bcount { font-family: var(--mono); }
+.pb-bholder { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pb-panel { display: flex; flex-direction: column; gap: 10px; }
+.pb-panel h3 { margin: 0; font-size: 16px; }
+.pb-know { font-size: 14px; }
+.pb-hist { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; }
+.pb-hist span { background: var(--bg-2); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
+.pb-coin { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; border: 1px solid var(--muted); }
+.pb-coin.b { background: #1b1b1f; }
+.pb-coin.w { background: #f4f4f4; }
+.pb-coin.q { background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 3px, var(--border) 3px, var(--border) 6px); }
+.pb-combos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pb-combos .dp-btn, .pb-nums .dp-btn, .pb-targets .dp-btn { padding: 6px 4px; min-height: 44px; min-width: 0; }
+.pb-combos .dp-btn.sel, .pb-nums .dp-btn.sel, .pb-targets .dp-btn.sel { background: var(--accent); color: var(--accent-text, #fff); border-color: var(--accent); }
+.pb-nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
+.pb-targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; }
+.pb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pb-actions .dp-btn { flex: 1 1 120px; }
+.pb-odds { display: flex; align-items: flex-end; gap: 2px; height: 46px; }
+.pb-odds div { flex: 1 1 0; min-width: 0; background: var(--info); border-radius: 2px 2px 0 0; position: relative; }
+.pb-odds-lbl { display: flex; gap: 2px; font-size: 10px; color: var(--muted); font-family: var(--mono); }
+.pb-odds-lbl span { flex: 1 1 0; text-align: center; min-width: 0; }
+.pb-say { font-size: 18px; font-weight: 700; }
+.pb-final { font-size: 14px; }
+.pb-final td, .pb-final th { padding: 3px 6px; text-align: left; }

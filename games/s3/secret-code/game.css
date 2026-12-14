@@ -1,0 +1,81 @@
+/* Secret Code */
+:root {
+  --sc-red: #ef4d5a;
+  --sc-blue: #4f9dff;
+  --sc-green: #3cc47c;
+  --sc-yellow: #f0c23b;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --sc-red: #d0283a;
+    --sc-blue: #1f66d1;
+    --sc-green: #158a4f;
+    --sc-yellow: #b58a00;
+  }
+}
+.sc-loading { min-height: 120px; color: var(--muted); }
+.sc-diff .dp-btn { flex: 1 1 90px; }
+
+.sc-cluecard { padding: 10px 12px; }
+.sc-head { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+.sc-clues { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 2px; }
+.sc-clue {
+  min-height: 40px; display: list-item; padding: 8px 6px; border-radius: 6px; cursor: pointer;
+  font-size: 15px; line-height: 1.3; user-select: none; touch-action: manipulation;
+}
+.sc-clue:focus-visible { outline: 2px solid var(--info); }
+.sc-clue.ticked { color: var(--muted); text-decoration: line-through; background: var(--bg-2); }
+
+.sc-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 360px; width: 100%; margin: 0 auto; }
+.sc-slot { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sc-slot small { font-size: 11px; color: var(--muted); font-weight: 600; }
+.sc-slot .sc-card { width: 100%; }
+.sc-empty {
+  width: 100%; height: 64px; border: 2px dashed var(--border); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 700; font-size: 20px;
+}
+
+.sc-actions { justify-content: center; }
+.sc-actions .dp-btn { flex: 1 1 90px; }
+.sc-buzz { flex: 2 1 130px !important; }
+
+.sc-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;
+  width: 100%; max-width: 640px; margin: 0 auto; touch-action: manipulation; user-select: none;
+}
+@media (min-width: 560px) { .sc-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
+
+.sc-card {
+  --c: var(--muted);
+  appearance: none; font: inherit; color: var(--text); cursor: pointer; touch-action: manipulation;
+  position: relative; height: 64px; min-width: 0; padding: 2px;
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center;
+  border-radius: 8px; border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--surface));
+  transition: transform .06s ease, opacity .15s ease;
+}
+.sc-card:active { transform: scale(.95); }
+.sc-card:focus-visible { outline: 3px solid var(--info); outline-offset: 1px; }
+.sc-red { --c: var(--sc-red); }
+.sc-blue { --c: var(--sc-blue); }
+.sc-green { --c: var(--sc-green); }
+.sc-yellow { --c: var(--sc-yellow); }
+.sc-num { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1; }
+.sc-glyph { font-size: 20px; color: var(--c); line-height: 1; }
+.sc-letter { font-size: 16px; font-weight: 800; line-height: 1; font-family: var(--mono); }
+.sc-card.picked { outline: 3px solid var(--gold); outline-offset: -1px; background: color-mix(in srgb, var(--gold) 22%, var(--surface)); }
+.sc-card.picked::after {
+  content: '✓'; position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold); color: #1b1822; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.sc-card.crossed { opacity: .3; }
+.sc-card.crossed.picked { opacity: .65; }
+.sc-grid.crossmode .sc-card { border-style: dashed; }
+.sc-card.solution { box-shadow: 0 0 0 3px var(--good); opacity: 1; }
+.sc-slot .sc-card.picked::after { display: none; }
+.sc-slot .sc-card.picked { outline: none; }
+
+/* Network play */
+.sc-seats { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-seats .dp-pill { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-banner { padding: 8px 12px; border-radius: 8px; background: var(--bg-2); color: var(--muted); font-size: 14px; text-align: center; }
